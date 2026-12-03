@@ -1,0 +1,36 @@
+
+name: Pruebas automatizadas con pytest
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descargar el codigo del repositorio
+      - name: Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+
+      # 2. Configurar python
+      - name: Configurar python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # 3. Instalar dependencias
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 4. Ejecutar las pruebas
+      - name: Test with pytest
+        run: |
+          pytest -v
+
+      # 5. Crear la imagen 
+      
